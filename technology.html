@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Stack - MedX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="ambulance-booking.html">Emergency Dispatch</a></li>
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="technology.html" class="active">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="tech-section">
+            <div class="container">
+                <h1>⚙️ Technology Stack</h1>
+                <p class="subtitle">The tech powering AI-driven rural healthcare</p>
+
+                <!-- Frontend Stack -->
+                <div class="tech-category">
+                    <h2>🎨 Frontend Technologies</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h3>HTML5</h3>
+                            <p>Semantic markup for accessible web pages</p>
+                            <p class="tech-details">Structure & semantic HTML</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>CSS3</h3>
+                            <p>Responsive design and animations</p>
+                            <p class="tech-details">Mobile-first approach</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>JavaScript (ES6+)</h3>
+                            <p>Interactive features and logic</p>
+                            <p class="tech-details">Vanilla JS for lightweight</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Stack -->
+                <div class="tech-category">
+                    <h2>🖥️ Backend Technologies</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h3>JSON Database</h3>
+                            <p>Lightweight data storage</p>
+                            <p class="tech-details">Local storage for demo</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>Node.js</h3>
+                            <p>Optional: Server-side runtime</p>
+                            <p class="tech-details">For scaling in production</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>Express.js</h3>
+                            <p>Optional: REST API framework</p>
+                            <p class="tech-details">For API endpoints</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI & Triage -->
+                <div class="tech-category">
+                    <h2>🤖 AI & Triage System</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h3>Rule-Based AI</h3>
+                            <p>Symptom mapping to severity levels</p>
+                            <p class="tech-details">Decision tree algorithm</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>Triage Classification</h3>
+                            <p>Minor → Moderate → Severe</p>
+                            <p class="tech-details">Evidence-based protocols</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>Smart Dispatch Logic</h3>
+                            <p>Vehicle selection algorithm</p>
+                            <p class="tech-details">Severity-based routing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integrations -->
+                <div class="tech-category">
+                    <h2>🔗 Third-Party Integrations</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h3>Google Maps API</h3>
+                            <p>Real-time location tracking</p>
+                            <p class="tech-details">Vehicle tracking & routing</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>SMS Gateway</h3>
+                            <p>SMS delivery for low-internet areas</p>
+                            <p class="tech-details">Twilio / AWS SNS</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>WebRTC</h3>
+                            <p>Video/Audio consultation</p>
+                            <p class="tech-details">Optional: Peer-to-peer calling</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Breakdown -->
+                <div class="features-breakdown">
+                    <h2>📋 Key Features & Implementation</h2>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h3>✅ AI Chatbot Triage</h3>
+                            <p>Symptom input → AI assessment → Treatment recommendation</p>
+                            <p class="feature-tech">Tech: JavaScript decision trees + LocalStorage</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>✅ Doctor Consultation Booking</h3>
+                            <p>Patient details collection → Appointment scheduling → Confirmation</p>
+                            <p class="feature-tech">Tech: HTML Form + JSON database</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>✅ Smart Ambulance Dispatch</h3>
+                            <p>Vehicle selection → Booking confirmation → Real-time tracking</p>
+                            <p class="feature-tech">Tech: Google Maps iframe + LiveTracking</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>✅ SMS/Phone Support</h3>
+                            <p>Low-internet access → SMS format → Auto-response simulation</p>
+                            <p class="feature-tech">Tech: Phone integration + SMS simulator</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>✅ Admin Dashboard</h3>
+                            <p>Patient management → Emergency tracking → Dispatch control</p>
+                            <p class="feature-tech">Tech: Data visualization + Real-time updates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Diagram -->
+                <div class="architecture">
+                    <h2>🏗️ System Architecture</h2>
+                    <div class="architecture-diagram">
+                        <div class="architecture-layer">
+                            <h4>Presentation Layer</h4>
+                            <p>HTML/CSS/JavaScript UI</p>
+                        </div>
+                        <div class="architecture-arrow">↓</div>
+                        <div class="architecture-layer">
+                            <h4>Logic Layer</h4>
+                            <p>AI Triage • Booking Engine • Dispatch Algorithm</p>
+                        </div>
+                        <div class="architecture-arrow">↓</div>
+                        <div class="architecture-layer">
+                            <h4>Data Layer</h4>
+                            <p>JSON Database • LocalStorage • SMS Gateway</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

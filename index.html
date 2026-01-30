@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedX - AI-Powered Rural Healthcare & Smart Dispatch</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="doctor-consultation.html">Consultation</a></li>
+                <li><a href="ambulance-booking.html">Emergency</a></li>
+                <li><a href="admin-dashboard.html">Dashboard</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Healthcare Made Accessible</h1>
+                <p>AI-powered rural healthcare system bringing medical assistance to remote areas with intelligent triage and emergency dispatch</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.querySelector('.chatbot-section').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+                    <button class="btn btn-secondary">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chatbot Section -->
+        <section class="chatbot-section">
+            <div class="container">
+                <h2>AI Health Assistant</h2>
+                <p class="subtitle">Describe your symptoms for instant medical guidance</p>
+
+                <div class="chatbot-container">
+                    <div class="chatbot-display" id="chatbotDisplay">
+                        <div class="chat-message bot-message">
+                            <p>Hello! I'm your AI Health Assistant. What symptoms are you experiencing today?</p>
+                        </div>
+                    </div>
+
+                    <div class="symptom-selector">
+                        <label>Select your symptoms or type them below:</label>
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="selectSymptom('fever')">Fever</button>
+                            <button class="symptom-btn" onclick="selectSymptom('cough')">Cough</button>
+                            <button class="symptom-btn" onclick="selectSymptom('chest pain')">Chest Pain</button>
+                            <button class="symptom-btn" onclick="selectSymptom('injury')">Injury</button>
+                            <button class="symptom-btn" onclick="selectSymptom('headache')">Headache</button>
+                            <button class="symptom-btn" onclick="selectSymptom('stomachache')">Stomachache</button>
+                            <button class="symptom-btn" onclick="selectSymptom('difficulty breathing')">Difficulty Breathing</button>
+                            <button class="symptom-btn" onclick="selectSymptom('unconscious')">Unconscious</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-section">
+                        <input type="text" id="userSymptomInput" placeholder="Type your symptoms (e.g., 'I have a fever and cough')" class="chat-input" onkeypress="if(event.key==='Enter') sendSymptomMessage()">
+                        <button class="btn btn-primary" onclick="sendSymptomMessage()" style="width: 100%; margin-top: 0.5rem;">Send</button>
+                    </div>
+
+                    <div class="triage-result" id="triageResult" style="display:none;">
+                        <div class="result-box">
+                            <h3>Assessment Result</h3>
+                            <p id="triageLevel"></p>
+                            <p id="triageAdvice"></p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="goToConsultation()">
+                                Book Consultation
+                            </button>
+                            <button class="btn btn-danger" onclick="goToAmbulance()">
+                                Request Emergency Vehicle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose MedX?</h2>
+                <p class="section-subtitle">Everything you need for rural healthcare access</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI-Powered Triage</h3>
+                        <p>Instant medical assessment with smart recommendations for your condition</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚗</div>
+                        <h3>Smart Dispatch</h3>
+                        <p>Optimal vehicle selection based on emergency severity and location</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Low-Internet Support</h3>
+                        <p>SMS and phone support for areas without reliable connectivity</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Optimized for mobile devices and low bandwidth networks</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Section -->
+        <section class="quick-access">
+            <div class="container">
+                <h2>Quick Access Services</h2>
+                <p class="section-subtitle">Get help instantly</p>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="sendSMS()">
+                        <div class="quick-icon">📱</div>
+                        Send SMS Request
+                    </button>
+                    <button class="quick-btn" onclick="callHelpline()">
+                        <div class="quick-icon">☎️</div>
+                        Call Helpline
+                    </button>
+                    <button class="quick-btn" onclick="goToConsultation()">
+                        <div class="quick-icon">👨‍⚕️</div>
+                        Find Doctor
+                    </button>
+                    <button class="quick-btn" onclick="goToAmbulance()">
+                        <div class="quick-icon">🚑</div>
+                        Emergency
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <h2>Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Patients Served</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Partner Hospitals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Access Quality Healthcare?</h2>
+                <p>Join thousands of people in rural areas who have benefited from MedX</p>
+                <button class="btn btn-light" onclick="document.querySelector('.chatbot-section').scrollIntoView({behavior: 'smooth'})">Get Started Now</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MedX</h4>
+                <p>Healthcare for everyone, everywhere.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#doctor">Doctor Consultation</a></li>
+                    <li><a href="#emergency">Emergency Services</a></li>
+                    <li><a href="#admin">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="impact.html">Impact</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

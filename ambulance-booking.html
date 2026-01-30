@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance Booking - MedX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="ambulance-booking.html" class="active">Emergency Dispatch</a></li>
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- AI Chatbot Section -->
+        <section class="chatbot-section">
+            <div class="container">
+                <h2>AI Emergency Assistant</h2>
+                <p class="subtitle">Get instant help with your emergency</p>
+
+                <div class="chatbot-container">
+                    <div class="chatbot-display" id="chatbotDisplay">
+                        <div class="chat-message bot-message">
+                            <p>Hello! I'm your AI Emergency Assistant. Please describe your emergency situation and I'll help you get the right vehicle dispatched immediately.</p>
+                        </div>
+                    </div>
+
+                    <div class="symptom-selector">
+                        <label>Select emergency type:</label>
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="selectEmergency('accident')">🚗 Accident</button>
+                            <button class="symptom-btn" onclick="selectEmergency('heart attack')">❤️ Heart Attack</button>
+                            <button class="symptom-btn" onclick="selectEmergency('severe pain')">😫 Severe Pain</button>
+                            <button class="symptom-btn" onclick="selectEmergency('choking')">🫁 Choking</button>
+                            <button class="symptom-btn" onclick="selectEmergency('unconscious')">😵 Unconscious</button>
+                            <button class="symptom-btn" onclick="selectEmergency('bleeding')">🩸 Bleeding</button>
+                            <button class="symptom-btn" onclick="selectEmergency('fracture')">🦴 Fracture</button>
+                            <button class="symptom-btn" onclick="selectEmergency('other')">📋 Other</button>
+                        </div>
+                    </div>
+
+                    <div class="triage-result" id="triageResult" style="display:none;">
+                        <div class="result-box">
+                            <h3>Emergency Assessment</h3>
+                            <p id="triageLevel"></p>
+                            <p id="triageAdvice"></p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="proceedToBooking()">
+                                Proceed to Booking
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetEmergency()">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ambulance-section">
+            <div class="container">
+                <h1>🚑 Book Ambulance / Vehicle</h1>
+                <p class="subtitle">Choose the right vehicle for your emergency</p>
+
+                <!-- Vehicle Selection -->
+                <div id="vehicleSelection" class="vehicle-selection">
+                    <h2>Select Vehicle Type</h2>
+                    <div class="vehicle-cards">
+                        <div class="vehicle-card" onclick="selectVehicle('bike', this)">
+                            <div class="vehicle-icon">🚲</div>
+                            <h3>Bike</h3>
+                            <p class="vehicle-type">Minor Injuries</p>
+                            <p class="vehicle-details">Fast mobility for minor injuries and home visits</p>
+                            <span class="vehicle-time">⏱️ 5-10 mins</span>
+                        </div>
+
+                        <div class="vehicle-card" onclick="selectVehicle('auto', this)">
+                            <div class="vehicle-icon">🛺</div>
+                            <h3>Auto Rickshaw</h3>
+                            <p class="vehicle-type">Moderate Cases</p>
+                            <p class="vehicle-details">Comfortable for moderate medical cases</p>
+                            <span class="vehicle-time">⏱️ 8-15 mins</span>
+                        </div>
+
+                        <div class="vehicle-card" onclick="selectVehicle('ambulance', this)">
+                            <div class="vehicle-icon">🚑</div>
+                            <h3>Ambulance</h3>
+                            <p class="vehicle-type">Severe Cases</p>
+                            <p class="vehicle-details">Equipped with medical support for emergencies</p>
+                            <span class="vehicle-time">⏱️ 10-20 mins</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Details Form -->
+                <div id="emergencyForm" class="emergency-form" style="display:none;">
+                    <h2>Emergency Details</h2>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="emergencyName">Patient Name *</label>
+                            <input type="text" id="emergencyName" placeholder="Enter patient name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="emergencyPhone">Phone Number *</label>
+                                <input type="tel" id="emergencyPhone" placeholder="Phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyAge">Age</label>
+                                <input type="number" id="emergencyAge" placeholder="Age">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergencyLocation">Current Location *</label>
+                            <input type="text" id="emergencyLocation" placeholder="Enter your location/address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergencyDescription">Emergency Description *</label>
+                            <textarea id="emergencyDescription" placeholder="Describe the emergency situation" rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-large">
+                            🚑 Book Vehicle
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tracking Section -->
+                <div id="trackingSection" class="tracking-section" style="display:none;">
+                    <h2>🗺️ Vehicle Tracking</h2>
+                    <div class="tracking-container">
+                        <iframe id="mapFrame" width="100%" height="400" frameborder="0" style="border-radius: 10px;"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.8717342046766!2d77.59!3d12.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d4f3d3d3d3d%3A0x3d3d3d3d3d3d3d3d!2sKarnataka%2C%20India!5e0!3m2!1sen!2sin!4v1234567890">
+                        </iframe>
+                    </div>
+
+                    <div class="booking-details">
+                        <h3>Booking Details</h3>
+                        <div class="detail-row">
+                            <span>Booking ID:</span>
+                            <strong id="bookingId"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Vehicle:</span>
+                            <strong id="vehicleSelected"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <strong id="bookingStatus">On the way...</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>ETA:</span>
+                            <strong id="eta">10-15 mins</strong>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-large" onclick="window.location.href='index.html'">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

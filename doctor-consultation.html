@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Consultation - MedX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-consultation.html" class="active">Doctor Consultation</a></li>
+                <li><a href="ambulance-booking.html">Emergency Dispatch</a></li>
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="consultation-section">
+            <div class="container">
+                <h1>📋 Book Doctor Consultation</h1>
+                <p class="subtitle">Schedule a video/audio consultation with our healthcare professionals</p>
+
+                <div class="form-container">
+                    <form id="consultationForm">
+                        <div class="form-group">
+                            <label for="patientName">Full Name *</label>
+                            <input type="text" id="patientName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientAge">Age *</label>
+                                <input type="number" id="patientAge" placeholder="Enter your age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Phone Number *</label>
+                                <input type="tel" id="patientPhone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientSymptoms">Symptoms/Condition *</label>
+                            <textarea id="patientSymptoms" placeholder="Describe your symptoms in detail" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientDate">Preferred Date & Time *</label>
+                            <input type="datetime-local" id="patientDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Consultation Type</label>
+                            <div class="radio-group">
+                                <label>
+                                    <input type="radio" name="consultationType" value="video" checked> 🎥 Video Call
+                                </label>
+                                <label>
+                                    <input type="radio" name="consultationType" value="audio"> ☎️ Audio Call
+                                </label>
+                                <label>
+                                    <input type="radio" name="consultationType" value="chat"> 💬 Text Chat
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            ✅ Schedule Consultation
+                        </button>
+                    </form>
+
+                    <div id="confirmationMessage" class="confirmation" style="display:none;">
+                        <h3>✅ Booking Confirmed!</h3>
+                        <p>Your consultation has been scheduled.</p>
+                        <p><strong>Confirmation ID:</strong> <span id="confirmationId"></span></p>
+                        <p>You will receive a call/link at your scheduled time.</p>
+                        <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="recent-bookings">
+                    <h2>Recent Consultations</h2>
+                    <div id="bookingsList" class="bookings-list">
+                        <p class="empty-state">No consultations booked yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

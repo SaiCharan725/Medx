@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS/Phone Support - MedX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="ambulance-booking.html">Emergency Dispatch</a></li>
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="sms-section">
+            <div class="container">
+                <h1>📱 SMS/Phone Support</h1>
+                <p class="subtitle">For areas without reliable internet connectivity</p>
+
+                <!-- Info Box -->
+                <div class="info-box">
+                    <h2>📞 24/7 Helpline Support</h2>
+                    <p>If you don't have internet access, you can still get healthcare assistance through SMS or phone call.</p>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="support-cards">
+                    <div class="support-card">
+                        <h3>📱 Send SMS</h3>
+                        <p class="helpline-number">1800-MED-XRURAL<br><small>(1800-633-97825)</small></p>
+                        <p class="support-text">Send your symptoms and our AI will reply with advice</p>
+                        <button class="btn btn-primary" onclick="openSMSApp()">
+                            Open SMS App
+                        </button>
+                    </div>
+
+                    <div class="support-card">
+                        <h3>☎️ Call Helpline</h3>
+                        <p class="helpline-number">1800-MED-HELP<br><small>(1800-633-4357)</small></p>
+                        <p class="support-text">Speak with our healthcare representative</p>
+                        <button class="btn btn-success" onclick="callHelpline()">
+                            Call Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SMS Format Guide -->
+                <div class="guide-section">
+                    <h2>📝 SMS Format Guide</h2>
+                    <div class="format-box">
+                        <h3>How to Send Symptoms via SMS:</h3>
+                        <div class="format-example">
+                            <p><strong>Format:</strong> Symptom [Temperature/Details]</p>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li><code>Fever 101</code> → Will receive home care advice</li>
+                                <li><code>Cough persistent</code> → Will receive treatment suggestions</li>
+                                <li><code>Chest pain severe</code> → Will receive emergency dispatch suggestion</li>
+                                <li><code>Injury bleeding</code> → Will suggest ambulance booking</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="response-box">
+                        <h3>📩 Expected Response:</h3>
+                        <p><strong>System Reply Example:</strong></p>
+                        <div class="response-example">
+                            <p>"Your symptoms indicate MODERATE condition. Please schedule a doctor consultation via MedX app or call our helpline. Reply BOOK to confirm ambulance booking."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Chat -->
+                <div class="demo-section">
+                    <h2>🤖 Try SMS Simulation</h2>
+                    <div class="sms-chat">
+                        <div class="chat-messages" id="smsChatMessages">
+                            <div class="message received">
+                                <p>Welcome to MedX SMS Support! Type a symptom and temperature to get advice.</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <form id="smsForm" onsubmit="simulateSMSResponse(event)">
+                                <input type="text" id="smsInput" placeholder="E.g., 'Fever 101' or 'Cough'" autocomplete="off">
+                                <button type="submit" class="btn btn-primary">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coverage Areas -->
+                <div class="coverage-section">
+                    <h2>📍 Service Coverage</h2>
+                    <div class="coverage-text">
+                        <p>MedX SMS and Phone Support is available in:</p>
+                        <ul>
+                            <li>✅ Rural areas with limited internet</li>
+                            <li>✅ Areas with no mobile data connectivity</li>
+                            <li>✅ All 24 states in India (currently)</li>
+                            <li>✅ Available in 12 regional languages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

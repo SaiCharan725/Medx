@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MedX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 MedX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-consultation.html">Doctor Consultation</a></li>
+                <li><a href="ambulance-booking.html">Emergency Dispatch</a></li>
+                <li><a href="admin-dashboard.html" class="active">My Dashboard</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="impact.html">Impact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>My Health Dashboard</h1>
+                    <p>Track your medical history, consultations, emergency rides, and AI-powered health insights</p>
+                </div>
+                <div class="hero-accent"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Statistics Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Your Health Overview</h2>
+                    <p class="section-subtitle">Complete view of your healthcare journey</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon consultation-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">Total Consultations</p>
+                            <p class="stat-number" id="totalConsultations">0</p>
+                            <p class="stat-description">Doctor visits completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon ride-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">Emergency Rides</p>
+                            <p class="stat-number" id="totalRides">0</p>
+                            <p class="stat-description">Ambulance dispatches</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon chat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">AI Assessments</p>
+                            <p class="stat-number" id="totalChats">0</p>
+                            <p class="stat-description">Symptom evaluations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon treatment-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">Treatments</p>
+                            <p class="stat-number" id="totalTreatments">0</p>
+                            <p class="stat-description">Completed treatments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs Navigation -->
+        <section class="admin-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-folder-open"></i> Your Medical Records</h2>
+                </div>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="switchTab('consultations')">
+                        <i class="fas fa-stethoscope"></i> Consultations
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('rides')">
+                        <i class="fas fa-car-side"></i> Emergency Services
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('treatments')">
+                        <i class="fas fa-prescription"></i> Treatments
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('chats')">
+                        <i class="fas fa-robot"></i> AI Assistant
+                    </button>
+                </div>
+
+                <!-- Consultations Tab -->
+                <div id="consultationsTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3>Doctor Consultations</h3>
+                        <div class="filter-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchConsultation" placeholder="Search by doctor name or ID..." onkeyup="filterConsultations()">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-id-card"></i> Consultation ID</th>
+                                    <th><i class="fas fa-calendar"></i> Date & Time</th>
+                                    <th><i class="fas fa-notes-medical"></i> Type</th>
+                                    <th><i class="fas fa-symptoms"></i> Symptoms</th>
+                                    <th><i class="fas fa-check-circle"></i> Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="consultationsList">
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        <i class="fas fa-inbox"></i>
+                                        <p>No consultations booked yet</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Emergency Rides Tab -->
+                <div id="ridesTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Emergency Ambulance Services</h3>
+                        <div class="filter-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchRide" placeholder="Search by ride ID or location..." onkeyup="filterRides()">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-id-card"></i> Ride ID</th>
+                                    <th><i class="fas fa-calendar"></i> Date & Time</th>
+                                    <th><i class="fas fa-truck-medical"></i> Vehicle Type</th>
+                                    <th><i class="fas fa-map-marker-alt"></i> Location</th>
+                                    <th><i class="fas fa-clock"></i> ETA</th>
+                                    <th><i class="fas fa-check-circle"></i> Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ridesList">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        <i class="fas fa-inbox"></i>
+                                        <p>No emergency rides booked yet</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Treatment History Tab -->
+                <div id="treatmentsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Treatment History</h3>
+                        <div class="filter-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchTreatment" placeholder="Search by condition or treatment type..." onkeyup="filterTreatments()">
+                        </div>
+                    </div>
+                    <div class="treatment-cards">
+                        <div id="treatmentsList" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No treatment records found</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat History Tab -->
+                <div id="chatsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>AI-Powered Health Assessments</h3>
+                        <div class="filter-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchChat" placeholder="Search by symptom or date..." onkeyup="filterChats()">
+                        </div>
+                    </div>
+                    <div class="chat-history">
+                        <div id="chatsList" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No chat history found</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Treatment Details Modal -->
+        <div id="treatmentModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeTreatmentModal()">&times;</span>
+                <h2>Treatment Details</h2>
+                <div id="treatmentDetails"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MedX - AI-Powered Rural Healthcare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
